@@ -7,19 +7,15 @@ fi
 
 set -u
 
-NAME="$1"
-SCHEME="$2"
-WORKSPACE="${NAME}.xcworkspace"
+SCHEME="$1"
+CONFIG="$2"
 
-MARKETING_VERSION="$(xcodebuild \
-  -showBuildSettings \
-  -workspace "${WORKSPACE}" \
-  -scheme "${SCHEME}" \
-  -clonedSourcePackagesDirPath .swiftpm \
-  -disableAutomaticPackageResolution \
-  | grep -m1 "MARKETING_VERSION" \
-  | awk -F ' = ' '{print $2}' \
-  | tr -d '[:space:]')"
+MARKETING_VERSION="$(xcrun \
+  xcodeproj setting get MARKETING_VERSION \
+  --project "App/${SCHEME}/${SCHEME}.xcodeproj" \
+  --config "${CONFIG}" \
+  | sed -nE "s/^ *Debug: '([^']*)'.*/\1/p"
+)"
 
 set +u
 if [[ "${CI}" ]]; then
