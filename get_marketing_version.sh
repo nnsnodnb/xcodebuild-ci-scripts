@@ -14,7 +14,7 @@ MARKETING_VERSION="$(xcrun \
   xcodeproj setting get MARKETING_VERSION \
   --project "App/${SCHEME}/${SCHEME}.xcodeproj" \
   --config "${CONFIG}" \
-  | sed -nE "s/^ *Debug: '([^']*)'.*/\1/p"
+  | sed -nE "s/^ *${CONFIG}: '([^']*)'.*/\1/p"
 )"
 
 set +u
