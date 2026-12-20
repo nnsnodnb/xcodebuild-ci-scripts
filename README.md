@@ -23,7 +23,8 @@ steps:
 ```bash
 ./ci_scripts/get_marketing_version.sh \
   {{ YOUR_SCHEME }} \
-  {{ YOUR_CONFIG }}
+  {{ YOUR_CONFIG }} \
+  {{ YOUR_TARGET_OPTIONAL }}
 ```
 
 ### archive_export.sh
