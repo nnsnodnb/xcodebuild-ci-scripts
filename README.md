@@ -22,8 +22,8 @@ steps:
 
 ```bash
 ./ci_scripts/get_marketing_version.sh \
-  {{ YOUR_APP_NAME }} \
-  {{ YOUR_SCHEME }}
+  {{ YOUR_SCHEME }} \
+  {{ YOUR_CONFIG }}
 ```
 
 ### archive_export.sh
